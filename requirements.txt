@@ -1,0 +1,10 @@
+Flask
+python-dotenv
+requests
+pandas
+numpy
+scikit-learn
+nltk
+joblib
+langgraph
+google-genai<3

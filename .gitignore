@@ -1,0 +1,30 @@
+.env
+venv/
+__pycache__/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Private database and credentials
+*.db
+api keys for miniproject.txt
+
+# Personal notes
+linux.txt
+project.txt
+
+# Generated files
+*.log
+.DS_Store
+# Large dataset files - keep locally, do not upload to GitHub
+dataset/cleaned_news.csv
+dataset/preprocessed_news.csv
+dataset/WELFake_Dataset.csv
+dataset/X_train_tfidf.npz

@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TruthLens AI | News Investigation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f3f6fc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #101d38;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: #55c6e8;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 14px;
+        }
+
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            background: #263d62;
+            padding: 8px 16px;
+            border-radius: 7px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #101d38, #173e69);
+            color: white;
+            padding: 65px 20px 75px;
+            text-align: center;
+        }
+
+        .hero .tag {
+            color: #66d2ef;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #65d4f0;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: auto;
+            color: #d5e3f5;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            color: #e0efff;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        .card, .agent-card {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 22px rgba(20, 40, 80, 0.07);
+            border: 1px solid #e6edf5;
+        }
+
+        .section-tag {
+            color: #087fae;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 25px;
+            margin: 7px 0;
+            color: #142746;
+        }
+
+        .description {
+            color: #64748b;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin: 18px 0 8px;
+            color: #263b59;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5dfeb;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            background: #fbfdff;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #168bbd;
+            box-shadow: 0 0 0 3px rgba(22, 139, 189, 0.10);
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .hint {
+            color: #77869a;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .analyze-btn {
+            background: linear-gradient(110deg, #087eae, #1764b5);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        .analyze-btn:hover {
+            background: #075b91;
+        }
+
+        .error-box {
+            background: #fff0f0;
+            color: #a72828;
+            border: 1px solid #f2c5c5;
+            padding: 16px;
+            border-radius: 9px;
+            margin-bottom: 22px;
+        }
+
+        .result-card {
+            border-left: 5px solid #1388b5;
+        }
+
+        .result-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #0783ac;
+            letter-spacing: 1.2px;
+        }
+
+        .prediction {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 9px 20px;
+            border-radius: 30px;
+            background: #e1f5eb;
+            color: #087b45;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .confidence {
+            font-size: 28px;
+            font-weight: 800;
+            color: #126ba6;
+            margin: 8px 0;
+        }
+
+        .notice {
+            background: #fff8e6;
+            border: 1px solid #f2dfa8;
+            color: #795b13;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .report-heading {
+            background: linear-gradient(110deg, #132746, #174a75);
+            color: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 23px;
+        }
+
+        .report-heading h2 {
+            color: white;
+            margin-top: 8px;
+        }
+
+        .report-heading p {
+            color: #d3e6f6;
+            font-size: 14px;
+        }
+
+        .agent-card h3 {
+            color: #18375d;
+            font-size: 18px;
+            margin-bottom: 13px;
+        }
+
+        .agent-card p {
+            color: #475569;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .claim-list, .limitation-list {
+            padding-left: 23px;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .claim-list li, .limitation-list li {
+            padding: 5px 0;
+        }
+
+        .entity-row {
+            padding: 9px 12px;
+            background: #f3f7fc;
+            border-radius: 7px;
+            margin: 7px 0;
+            font-size: 14px;
+        }
+
+        .assessment {
+            display: inline-block;
+            padding: 9px 15px;
+            background: #e8f2ff;
+            color: #145b9a;
+            border-radius: 7px;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+
+        .evidence-item {
+            border: 1px solid #e2eaf2;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .evidence-item strong {
+            color: #18375d;
+        }
+
+        .evidence-item a {
+            color: #087eae;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .evidence-item a:hover {
+            text-decoration: underline;
+        }
+
+        .empty-message {
+            color: #78869a;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .final-note {
+            background: #eaf5ff;
+            border-left: 4px solid #1685bd;
+            padding: 17px;
+            border-radius: 7px;
+            color: #23476a;
+            font-size: 14px;
+        }
+
+        .fact-review {
+            border: 1px solid #e1e9f2;
+            padding: 16px;
+            border-radius: 9px;
+            margin: 13px 0;
+            background: #fbfdff;
+        }
+
+        .fact-review h4 {
+            color: #18375d;
+            margin-bottom: 7px;
+        }
+
+        .fact-review p {
+            font-size: 14px;
+            color: #526174;
+            margin: 5px 0;
+        }
+
+        .primary-status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #fff4d8;
+            color: #805b08;
+            font-size: 12px;
+            font-weight: 800;
+            margin: 8px 0 12px;
+        }
+
+        .ai-analysis-text {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #f8fafc;
+            border: 1px solid #e2eaf2;
+            border-radius: 9px;
+            padding: 16px;
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .source-meta {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 27px 15px;
+            background: #101d38;
+            color: #cbd8e8;
+            font-size: 13px;
+            margin-top: 50px;
+        }
+
+        footer strong {
+            color: #60c9e8;
+            font-size: 18px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            .hero {
+                padding: 45px 18px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .card, .agent-card {
+                padding: 19px;
+            }
+
+            .features {
+                gap: 13px;
+            }
+
+            .header-right {
+                font-size: 12px;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">T<span>TruthLens</span></div>
+
+    <div class="header-right">
+        <span>Welcome, {{ full_name }}</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</header>
+
+
+<section class="hero">
+
+    <div class="tag">AI-POWERED NEWS INVESTIGATION</div>
+
+    <h1>Don't just read the news.<br>
+        <span>Know the truth.</span>
+    </h1>
+
+    <p>
+        TruthLens uses machine learning and multiple AI agents
+        to analyze news, identify claims and examine available evidence.
+    </p>
+
+    <div class="features">
+        <span>✦ Machine Learning Detection</span>
+        <span>✦ Fact-Check Search</span>
+        <span>✦ Multi-Agent Investigation</span>
+    </div>
+
+</section>
+
+
+<main class="container">
+
+    {% if error %}
+        <div class="error-box">
+            {{ error }}
+        </div>
+    {% endif %}
+
+
+    <!-- NEWS INPUT FORM -->
+
+    <section class="card">
+
+        <div class="section-tag">NEWS ANALYZER</div>
+
+        <h2>Check your news</h2>
+
+        <p class="description">
+            Enter a headline and the complete news article below.
+            TruthLens will analyze the content using its investigation workflow.
+        </p>
+
+        <form method="POST" action="{{ url_for('home') }}">
+
+            <label for="headline">News headline *</label>
+
+            <input
+                type="text"
+                id="headline"
+                name="headline"
+                placeholder="Enter the news headline"
+                value="{{ headline }}"
+                required
+            >
+
+            <label for="article">News article *</label>
+
+            <textarea
+                id="article"
+                name="article"
+                placeholder="Paste the complete news article here..."
+                required
+            >{{ article }}</textarea>
+
+            <p class="hint">
+                More article context can help the ML model analyze the news.
+            </p>
+
+            <button type="submit" class="analyze-btn">
+                Analyze News →
+            </button>
+
+        </form>
+
+    </section>
+
+
+    {% if investigation_report %}
+
+    <!-- ANALYSIS REPORT HEADER -->
+
+    <div class="report-heading">
+
+        <div class="section-tag" style="color:#7de0f5;">
+            ✦ ANALYSIS REPORT
+        </div>
+
+        <h2>Your news investigation</h2>
+
+        <p>
+            Findings generated by the TruthLens multi-agent system.
+        </p>
+
+    </div>
+
+
+    <!-- MACHINE LEARNING RESULT -->
+
+    <section class="card result-card">
+
+        <div class="result-label">
+            MACHINE LEARNING RESULT
+        </div>
+
+        <h2>News Classification</h2>
+
+        <div class="prediction">
+            {{ prediction or "UNKNOWN" }}
+        </div>
+
+        <p>Model confidence score</p>
+
+        <div class="confidence">
+            {% if confidence is not none %}
+                {{ "%.2f"|format(confidence|float) }}%
+            {% else %}
+                Not available
+            {% endif %}
+        </div>
+
+        <div class="notice">
+            This confidence score represents the model's confidence
+            in its predicted category. It is not proof that the news
+            is true or false. The model can make incorrect predictions.
+        </div>
+
+    </section>
+
+
+    <!-- PUBLISHED FACT CHECK RESULTS -->
+
+    <section class="agent-card">
+
+        <h3>◎ Published Fact-Check Results</h3>
+
+        {% if fact_check_result %}
+
+            <p>
+                <strong>Status:</strong>
+                {{ fact_check_result.status or "Not available" }}
+            </p>
+
+            <p>
+                {{ fact_check_result.message or
+                   "No additional fact-check message available." }}
+            </p>
+
+            {% if fact_check_result.reviews %}
+
+                {% for review in fact_check_result.reviews %}
+
+                    <div class="fact-review">
+
+                        <h4>
+                            {{ review.publisher or "Unknown publisher" }}
+                        </h4>
+
+                        <p>
+                            <strong>Claim:</strong>
+                            {{ review.claim or "Not provided" }}
+                        </p>
+
+                        <p>
+                            <strong>Rating:</strong>
+                            {{ review.rating or "Not provided" }}
+                        </p>
+
+                        {% if review.url and
+                            (review.url.startswith("https://") or
+                             review.url.startswith("http://")) %}
+
+                            <p>
+                                <a href="{{ review.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Read published fact-check ↗
+                                </a>
+                            </p>
+
+                        {% endif %}
+
+                        {% if review.matched_query %}
+                            <p class="source-meta">
+                                Search query: {{ review.matched_query }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">
+                    No sufficiently matching published fact-check was found.
+                    This does not mean the news is true.
+                </p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p class="empty-message">
+                Fact-check results are unavailable.
+            </p>
+
+        {% endif %}
+
+        <div class="notice">
+            <strong>Important:</strong>
+            Related fact-checks may discuss similar topics without
+            verifying your exact article. Similarity is not proof
+            of factual accuracy.
+        </div>
+
+    </section>
+
+
+    <!-- MULTI-AGENT INVESTIGATION REPORT -->
+
+    <div class="report-heading">
+
+        <div class="section-tag" style="color:#7de0f5;">
+            ✦ AI-POWERED INVESTIGATION
+        </div>
+
+        <h2>Multi-Agent Investigation Report</h2>
+
+        <p>
+            Findings from news analysis, machine learning,
+            fact-check search, primary-source analysis and evidence assessment.
+        </p>
+
+    </div>
+
+
+    <!-- 1. NEWS SUMMARY -->
+
+    <section class="agent-card">
+
+        <h3>✦ 1. AI News Summary</h3>
+
+        <p>
+            {{ investigation_report.news_summary or
+               "Summary unavailable." }}
+        </p>
+
+    </section>
+
+
+    <!-- 2. EXTRACTED CLAIMS -->
+
+    <section class="agent-card">
+
+        <h3>◎ 2. Extracted Factual Claims</h3>
+
+        {% if investigation_report.extracted_claims %}
+
+            <ol class="claim-list">
+
+                {% for claim in investigation_report.extracted_claims %}
+
+                    <li>{{ claim }}</li>
+
+                {% endfor %}
+
+            </ol>
+
+        {% else %}
+
+            <p class="empty-message">
+                No factual claims were extracted.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- 3. IDENTIFIED ENTITIES -->
+
+    <section class="agent-card">
+
+        <h3>◈ 3. Identified Entities</h3>
+
+        {% if investigation_report.identified_entities %}
+
+            {% if investigation_report.identified_entities is mapping %}
+
+                {% for entity_type, entity_value in
+                    investigation_report.identified_entities.items() %}
+
+                    <div class="entity-row">
+
+                        <strong>
+                            {{ entity_type|replace("_", " ")|title }}:
+                        </strong>
+
+                        {% if entity_value is string %}
+
+                            {{ entity_value }}
+
+                        {% elif entity_value is iterable %}
+
+                            {{ entity_value|join(', ') if entity_value else
+                               'None identified' }}
+
+                        {% else %}
+
+                            {{ entity_value }}
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>{{ investigation_report.identified_entities }}</p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p class="empty-message">
+                No entities were identified.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- 4. PRIMARY SOURCE ANALYSIS -->
+
+    <section class="agent-card">
+
+        <h3>◎ 4. Primary Source Analysis</h3>
+
+        {% set primary =
+            investigation_report.primary_source_analysis or {} %}
+
+        {% if primary %}
+
+            <div class="primary-status">
+                {{ (primary.status or "UNAVAILABLE")|replace("_", " ") }}
+            </div>
+
+            <p>
+                {{ primary.message or
+                   "Primary-source analysis unavailable." }}
+            </p>
+
+            {% if primary.external_search_performed %}
+
+                <p class="source-meta">
+                    External search was performed.
+                </p>
+
+            {% else %}
+
+                <p class="source-meta">
+                    No external primary-source search was performed.
+                    This section provides preliminary AI analysis only.
+                </p>
+
+            {% endif %}
+
+
+            {% if primary.analysis %}
+
+                <h4 style="margin:16px 0 8px;color:#18375d;">
+                    AI analysis of the claims
+                </h4>
+
+                <div class="ai-analysis-text">{{ primary.analysis }}</div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    No preliminary analysis is available.
+                </p>
+
+            {% endif %}
+
+
+            <h4 style="margin:18px 0 8px;color:#18375d;">
+                Retrieved primary sources
+            </h4>
+
+            {% if primary.sources %}
+
+                {% for source in primary.sources %}
+
+                    <div class="evidence-item">
+
+                        <strong>
+                            {{ source.title or "Untitled source" }}
+                        </strong>
+
+                        {% if source.url and
+                            (source.url.startswith("https://") or
+                             source.url.startswith("http://")) %}
+
+                            <p>
+                                <a href="{{ source.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Open original source ↗
+                                </a>
+                            </p>
+
+                        {% endif %}
+
+                        {% if source.official_domain is defined %}
+
+                            <p class="source-meta">
+                                Official-domain pattern:
+                                {{ "Yes" if source.official_domain
+                                   else "Not confirmed" }}
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">
+                    No primary-source links were retrieved.
+                </p>
+
+            {% endif %}
+
+            <div class="notice">
+                <strong>Important:</strong>
+                AI-generated analysis is not independent verification.
+                Suggested departments, evidence requirements and warning
+                signs must be checked against original sources.
+            </div>
+
+        {% else %}
+
+            <p class="empty-message">
+                Primary-source analysis was not included in this report.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- 5. EVIDENCE ASSESSMENT -->
+
+    <section class="agent-card">
+
+        <h3>✓ 5. Evidence Verification</h3>
+
+        <div class="assessment">
+            {{ investigation_report.evidence_assessment or
+               "INSUFFICIENT EVIDENCE" }}
+        </div>
+
+        <p>
+            This assessment reflects the evidence retrieved by the system.
+            It is not a definitive verdict on factual accuracy.
+        </p>
+
+    </section>
+
+
+    <!-- 6. MACHINE LEARNING DETAILS -->
+
+    <section class="agent-card">
+
+        <h3>◈ 6. Machine Learning Analysis</h3>
+
+        {% if investigation_report.ml_analysis %}
+
+            <p>
+                <strong>Prediction:</strong>
+                {{ investigation_report.ml_analysis.prediction or "Unknown" }}
+            </p>
+
+            <p>
+                <strong>Confidence:</strong>
+
+                {% if investigation_report.ml_analysis.confidence is not none %}
+
+                    {{ "%.2f"|format(
+                        investigation_report.ml_analysis.confidence|float
+                    ) }}%
+
+                {% else %}
+
+                    Not available
+
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Method:</strong>
+                {{ investigation_report.ml_analysis.method or
+                   "Not specified" }}
+            </p>
+
+            <p class="source-meta">
+                The ML model identifies patterns learned from its training
+                dataset. Its prediction is not independent fact verification.
+            </p>
+
+        {% else %}
+
+            <p class="empty-message">
+                ML details unavailable.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- 7. SUPPORTING EVIDENCE -->
+
+    <section class="agent-card">
+
+        <h3>✓ 7. Supporting Evidence</h3>
+
+        {% if investigation_report.supporting_evidence %}
+
+            {% for item in investigation_report.supporting_evidence %}
+
+                <div class="evidence-item">
+
+                    <strong>
+                        {{ item.publisher or "Unknown publisher" }}
+                    </strong>
+
+                    <p>
+                        {{ item.claim or "No claim text supplied." }}
+                    </p>
+
+                    {% if item.rating %}
+
+                        <p>
+                            <strong>Rating:</strong>
+                            {{ item.rating }}
+                        </p>
+
+                    {% endif %}
+
+                    {% if item.url and
+                        (item.url.startswith("https://") or
+                         item.url.startswith("http://")) %}
+
+                        <a href="{{ item.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Read source ↗
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-message">
+                No supporting fact-check evidence was identified.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- 8. CONTRADICTORY EVIDENCE -->
+
+    <section class="agent-card">
+
+        <h3>⚠ 8. Contradictory Evidence</h3>
+
+        {% if investigation_report.contradictory_evidence %}
+
+            {% for item in investigation_report.contradictory_evidence %}
+
+                <div class="evidence-item">
+
+                    <strong>
+                        {{ item.publisher or "Unknown publisher" }}
+                    </strong>
+
+                    <p>
+                        {{ item.claim or "No claim text supplied." }}
+                    </p>
+
+                    {% if item.rating %}
+
+                        <p>
+                            <strong>Rating:</strong>
+                            {{ item.rating }}
+                        </p>
+
+                    {% endif %}
+
+                    {% if item.url and
+                        (item.url.startswith("https://") or
+                         item.url.startswith("http://")) %}
+
+                        <a href="{{ item.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Read source ↗
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-message">
+                No directly contradictory fact-check evidence was identified.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- 9. LIMITATIONS -->
+
+    <section class="agent-card">
+
+        <h3>ⓘ 9. Investigation Limitations</h3>
+
+        {% if investigation_report.limitations %}
+
+            <ul class="limitation-list">
+
+                {% for limitation in investigation_report.limitations %}
+
+                    <li>{{ limitation }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p class="empty-message">
+                No additional limitations were reported.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- FINAL INVESTIGATION NOTE -->
+
+    <section class="agent-card">
+
+        <h3>◎ Final Investigation Note</h3>
+
+        <div class="final-note">
+
+            {{ investigation_report.final_note or
+               "Further independent verification is recommended." }}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+
+<footer>
+
+    <strong>T TruthLens</strong>
+
+    <p>
+        Fake News Detection and Multi-Agent Investigation System
+    </p>
+
+    <p>
+        © 2026 TruthLens · Academic Mini Project
+    </p>
+
+</footer>
+
+</body>
+</html>
